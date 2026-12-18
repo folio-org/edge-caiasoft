@@ -1,3 +1,8 @@
+## 3.1.0 In progress
+
+### Tech Debt
+* Add DeployConfig.json (ADR-0013 Configuration Management) ([EDGCSOFT-94](https://folio-org.atlassian.net/browse/EDGCSOFT-94))
+
 ## 3.0.0 2026-04-17
 
 ### Breaking changes

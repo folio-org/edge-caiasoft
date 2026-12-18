@@ -1,0 +1,113 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline of 3 standalone tenants and 11 consortia tenants. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "edge-caiasoft configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "64",
+        "description": "CPU request/limit for the edge-caiasoft container"
+      },
+      {
+        "name": "memory",
+        "value": "1024",
+        "description": "Memory hard limit for the edge-caiasoft container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "896",
+        "description": "Memory reservation (soft limit) for the edge-caiasoft container in MiB"
+      }
+    ],
+    "java": [
+      {
+        "name": "xmx",
+        "value": "768m",
+        "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "128m",
+        "description": "Maximum Java metaspace size"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "edge-caiasoft is a stateless edge module and supports horizontal scaling."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for edge-caiasoft API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0 -Drequest_timeout_ms=7200000",
+        "description": "JVM options applied to the edge-caiasoft process. Heap is sized as a percentage of the container memory limit; request_timeout_ms is the outbound request timeout in milliseconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "okapi_url",
+        "value": null,
+        "description": "Okapi (or gateway) base URL used for outbound calls to FOLIO. Defaults to http://localhost:9130 when not set.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_NAME",
+        "value": "system-user",
+        "description": "Username of the system user used by the module to authenticate against FOLIO.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "Password of the system user used by the module to authenticate against FOLIO. Has no default.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "ENV",
+        "value": "folio",
+        "description": "Logical deployment name (environment) of the FOLIO installation.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "secure_store",
+        "value": "Ephemeral",
+        "description": "Secure store implementation used for credentials (Ephemeral by default).",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "secure_store_props",
+        "value": "src/main/resources/ephemeral.properties",
+        "description": "Path to the secure store properties file.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "caia_soft_client",
+        "value": "caiaSoftClient",
+        "description": "Name (key) of the CaiaSoft client used to look up client credentials.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "caia_soft_tenants",
+        "value": "caiaSoftClient_tenants",
+        "description": "Key of the secure store parameter holding the comma-separated list of tenants that have a CaiaSoft connection.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      }
+    ]
+  }
+}
